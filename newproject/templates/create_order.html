@@ -1,0 +1,728 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Order | ShopStock{% endblock %}
+
+{% block content %}
+
+<style>
+    .create-order-page {
+        max-width: 1150px;
+        margin: auto;
+        padding-bottom: 30px;
+    }
+
+    .create-order-page * {
+        box-sizing: border-box;
+    }
+
+    .order-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .order-heading .eyebrow {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+    }
+
+    .order-heading h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .order-heading p {
+        margin: 8px 0 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .order-back-btn {
+        text-decoration: none;
+        padding: 11px 18px;
+        border: 1px solid #dbe3ee;
+        border-radius: 10px;
+        background: white;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .order-back-btn:hover {
+        background: #f1f5f9;
+        transform: translateY(-1px);
+    }
+
+    .order-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+
+    .order-card {
+        background: #ffffff;
+        border: 1px solid #e8edf4;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .order-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 26px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #edf1f6;
+    }
+
+    .order-card-header h3 {
+        font-size: 19px;
+        color: #0f172a;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .order-card-header p {
+        color: #64748b;
+        font-size: 13px;
+        margin: 6px 0 0;
+    }
+
+    .order-header-icon {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .order-form-group {
+        margin-bottom: 21px;
+    }
+
+    .order-form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .order-form-group input,
+    .order-form-group select {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #dbe3ed;
+        border-radius: 10px;
+        outline: none;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .order-form-group input:focus,
+    .order-form-group select:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .order-form-group input::placeholder {
+        color: #94a3b8;
+    }
+
+    .order-form-group small {
+        display: block;
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .order-stock-info {
+        background: #f8fafc;
+        border: 1px solid #e8edf4;
+        padding: 13px 15px;
+        border-radius: 10px;
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #475569;
+    }
+
+    .order-stock-info strong {
+        color: #0f172a;
+    }
+
+    .order-stock-badge {
+        background: #dcfce7;
+        color: #15803d;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .order-stock-badge.low {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .order-stock-badge.out {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .order-form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid #edf1f6;
+    }
+
+    .order-cancel-btn,
+    .order-submit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 13px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .order-cancel-btn {
+        background: #ffffff;
+        border: 1px solid #dbe3ed;
+        color: #475569;
+    }
+
+    .order-cancel-btn:hover {
+        background: #f8fafc;
+    }
+
+    .order-submit-btn {
+        flex: 1;
+        border: none;
+        background: #2563eb;
+        color: white;
+    }
+
+    .order-submit-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 5px 14px rgba(37, 99, 235, 0.18);
+    }
+
+    .order-submit-btn:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .order-error-alert {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 14px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    /* Summary panel */
+
+    .order-summary-card {
+        background: linear-gradient(145deg, #0f172a, #1e293b);
+        border-radius: 18px;
+        padding: 26px;
+        color: #ffffff;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+    }
+
+    .summary-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .summary-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .summary-top h3 {
+        margin: 0;
+        font-size: 18px;
+        color: white;
+    }
+
+    .summary-top p {
+        margin: 5px 0 0;
+        color: #a5b4c9;
+        font-size: 12px;
+    }
+
+    .summary-product {
+        padding: 17px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+
+    .summary-product-label {
+        color: #94a3b8;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .summary-product-name {
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        font-size: 13px;
+    }
+
+    .summary-row .label {
+        color: #a5b4c9;
+    }
+
+    .summary-row .value {
+        color: #f8fafc;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .summary-total {
+        margin-top: 20px;
+        padding: 19px;
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+        border-radius: 12px;
+    }
+
+    .summary-total-label {
+        color: #bfdbfe;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .summary-total-value {
+        color: #ffffff;
+        font-size: 29px;
+        font-weight: 800;
+    }
+
+    .order-process {
+        background: #ffffff;
+        border: 1px solid #e8edf4;
+        border-radius: 18px;
+        padding: 24px;
+        margin-top: 20px;
+    }
+
+    .order-process h3 {
+        margin: 0 0 20px;
+        color: #0f172a;
+        font-size: 17px;
+    }
+
+    .process-step {
+        display: flex;
+        gap: 13px;
+        margin-bottom: 19px;
+        align-items: flex-start;
+    }
+
+    .process-number {
+        min-width: 29px;
+        height: 29px;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 9px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .process-step strong {
+        display: block;
+        color: #334155;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .process-step p {
+        margin: 0;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .order-tip {
+        background: #f0fdf4;
+        border: 1px solid #dcfce7;
+        border-radius: 11px;
+        padding: 14px;
+        margin-top: 5px;
+    }
+
+    .order-tip strong {
+        color: #166534;
+        font-size: 12px;
+    }
+
+    .order-tip p {
+        margin: 6px 0 0;
+        color: #4b7c5b;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 850px) {
+        .order-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .order-heading h1 {
+            font-size: 25px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .order-card,
+        .order-summary-card,
+        .order-process {
+            padding: 19px;
+            border-radius: 14px;
+        }
+
+        .order-form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .order-cancel-btn,
+        .order-submit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="create-order-page">
+
+    <!-- Page Heading -->
+    <div class="order-heading">
+        <div>
+            <div class="eyebrow">SALES MANAGEMENT</div>
+            <h1>Create New Order</h1>
+            <p>Create a customer order and automatically update your inventory.</p>
+        </div>
+
+        <a href="{{ url_for('orders') }}" class="order-back-btn">
+            ← Back to Orders
+        </a>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="order-grid">
+
+        <!-- Order Form -->
+        <section class="order-card">
+
+            <div class="order-card-header">
+                <div>
+                    <h3>Order Details</h3>
+                    <p>Fill in the details below to place a new order.</p>
+                </div>
+                <div class="order-header-icon">↗</div>
+            </div>
+
+            {% if not products %}
+                <div class="order-error-alert">
+                    ⚠ No products are currently available.
+                    Please add products or replenish inventory before creating an order.
+                </div>
+            {% endif %}
+
+            <form method="POST" class="product-form" id="createOrderForm">
+
+                <!-- Customer -->
+                <div class="order-form-group">
+                    <label for="customer_name">Customer Name *</label>
+                    <input
+                        id="customer_name"
+                        name="customer_name"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Enter customer full name"
+                        autocomplete="name"
+                        required
+                >
+                </div>
+
+                <!-- Product -->
+                <div class="order-form-group">
+                    <label for="product_id">Select Product *</label>
+
+                    <select id="product_id" name="product_id" required>
+                        <option value="">Choose a product</option>
+
+                        {% for product in products %}
+                            <option
+                                value="{{ product.id }}"
+                                data-price="{{ product.price }}"
+                                data-stock="{{ product.stock }}"
+                            >
+                                {{ product.name }} — ₹{{ "%.2f"|format(product.price) }}
+                                ({{ product.stock }} available)
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <div class="order-stock-info">
+                        <span id="stockText">Select a product to view stock.</span>
+                        <span id="stockBadge" class="order-stock-badge" style="display:none;">
+                            In Stock
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Quantity -->
+                <div class="order-form-group">
+                    <label for="quantity">Quantity *</label>
+                    <input
+                        id="quantity"
+                        name="quantity"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="1"
+                        placeholder="Enter quantity"
+                        required
+                    >
+                    <small>Enter the number of units you want to order.</small>
+                </div>
+
+                <!-- Form Buttons -->
+                <div class="order-form-actions">
+                    <a href="{{ url_for('orders') }}" class="order-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button
+                        class="order-submit-btn"
+                        type="submit"
+                        {% if not products %}disabled{% endif %}
+                    >
+                        Place Order &nbsp; →
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Right Side -->
+        <aside>
+
+            <!-- Live Order Summary -->
+            <div class="order-summary-card">
+
+                <div class="summary-top">
+                    <div class="summary-icon">🛒</div>
+                    <div>
+                        <h3>Order Summary</h3>
+                        <p>Live order calculation</p>
+                    </div>
+                </div>
+
+                <div class="summary-product">
+                    <div class="summary-product-label">Selected Product</div>
+                    <div class="summary-product-name" id="summaryProduct">
+                        No product selected
+                    </div>
+                </div>
+
+                <div class="summary-row">
+                    <span class="label">Unit Price</span>
+                    <span class="value" id="summaryPrice">₹0.00</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="label">Quantity</span>
+                    <span class="value" id="summaryQuantity">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="label">Available Stock</span>
+                    <span class="value" id="summaryStock">0</span>
+                </div>
+
+                <div class="summary-total">
+                    <div class="summary-total-label">Estimated Order Total</div>
+                    <div class="summary-total-value" id="summaryTotal">₹0.00</div>
+                </div>
+
+            </div>
+
+            <!-- Order Process -->
+            <div class="order-process">
+                <h3>How Orders Work</h3>
+
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <div>
+                        <strong>Select a product</strong>
+                        <p>Choose an available product from your inventory.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <div>
+                        <strong>Enter quantity</strong>
+                        <p>Specify how many units the customer wants to purchase.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <div>
+                        <strong>Place the order</strong>
+                        <p>The system validates the order and saves it.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <div>
+                        <strong>Inventory updated</strong>
+                        <p>Stock is reduced after a successful order.</p>
+                    </div>
+                </div>
+
+                <div class="order-tip">
+                    <strong>✓ Automatic Inventory Management</strong>
+                    <p>Inventory is updated after successful order processing. Cancelled orders should restore stock only once.</p>
+                </div>
+
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- Live Summary JavaScript -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const productSelect = document.getElementById("product_id");
+    const quantityInput = document.getElementById("quantity");
+
+    const summaryProduct = document.getElementById("summaryProduct");
+    const summaryPrice = document.getElementById("summaryPrice");
+    const summaryQuantity = document.getElementById("summaryQuantity");
+    const summaryStock = document.getElementById("summaryStock");
+    const summaryTotal = document.getElementById("summaryTotal");
+
+    const stockText = document.getElementById("stockText");
+    const stockBadge = document.getElementById("stockBadge");
+
+    function updateSummary() {
+
+        const selectedOption = productSelect.options[productSelect.selectedIndex];
+
+        if (!selectedOption || !selectedOption.value) {
+            summaryProduct.textContent = "No product selected";
+            summaryPrice.textContent = "₹0.00";
+            summaryQuantity.textContent = "0";
+            summaryStock.textContent = "0";
+            summaryTotal.textContent = "₹0.00";
+
+            stockText.textContent = "Select a product to view stock.";
+            stockBadge.style.display = "none";
+            return;
+        }
+
+        const productName = selectedOption.text.split(" — ")[0];
+        const price = parseFloat(selectedOption.dataset.price) || 0;
+        const stock = parseInt(selectedOption.dataset.stock) || 0;
+        const quantity = parseInt(quantityInput.value) || 0;
+        const total = price * quantity;
+
+        summaryProduct.textContent = productName;
+        summaryPrice.textContent = "₹" + price.toFixed(2);
+        summaryQuantity.textContent = quantity;
+        summaryStock.textContent = stock;
+        summaryTotal.textContent = "₹" + total.toFixed(2);
+
+        stockText.textContent = stock + " units available";
+        stockBadge.style.display = "inline-block";
+
+        stockBadge.classList.remove("low", "out");
+
+        if (stock <= 0) {
+            stockBadge.textContent = "Out of Stock";
+            stockBadge.classList.add("out");
+        }
+        else if (stock <= 5) {
+            stockBadge.textContent = "Low Stock";
+            stockBadge.classList.add("low");
+        }
+        else {
+            stockBadge.textContent = "In Stock";
+        }
+    }
+
+    productSelect.addEventListener("change", updateSummary);
+    quantityInput.addEventListener("input", updateSummary);
+
+    updateSummary();
+
+});
+</script>
+
+{% endblock %}
